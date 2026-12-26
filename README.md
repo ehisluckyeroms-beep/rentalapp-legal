@@ -1,1 +1,1 @@
-
+RentalApp legal pages.
