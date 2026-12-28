@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open in RentalApp</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f5f7fa;margin:0;padding:24px;color:#172033;text-align:center}
+.card{max-width:420px;margin:60px auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 8px} p{color:#5b6577;font-size:15px;line-height:1.5}
+a.btn{display:block;margin-top:16px;padding:14px;border-radius:12px;background:#0b7a75;color:#fff;font-weight:700;text-decoration:none}
+</style></head><body>
+<div class="card">
+<h1 id="t">Opening RentalApp...</h1>
+<p id="m">If the app does not open, tap the button below.</p>
+<a class="btn" id="go" href="#">Open in RentalApp</a>
+<p style="font-size:13px;margin-top:22px">Do not have the app yet? Install RentalApp, then tap this link again.</p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var path = q.get("path") || (q.get("p") ? "property/" + q.get("p") : "");
+  if (!/^[A-Za-z0-9\/_-]{1,120}$/.test(path)) { path = ""; }
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var appUrl = "rentalapp://" + path;
+  var go = isAndroid
+    ? "intent://" + path + "#Intent;scheme=rentalapp;end"
+    : appUrl;
+  document.getElementById("go").setAttribute("href", go);
+  if (!/Android|iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById("t").textContent = "Open RentalApp on your phone";
+    document.getElementById("m").textContent = "This link opens inside the RentalApp mobile app. Open this email on your phone and tap it again.";
+    return;
+  }
+  setTimeout(function () { window.location.href = go; }, 300);
+})();
+</script>
+</body></html>
